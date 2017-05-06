@@ -24,9 +24,9 @@ Any request to the RS requires an authentication. A token downloaded from AS sho
 
 `Authorization: Bearer <token-from-AS>`
 
-## Sample requests to the AS and the corresponding responses
+# Sample requests to the AS and the corresponding responses
 
-### Get a token
+## Get a token
 
 ```
 POST /oauth/token HTTP/1.1
@@ -48,7 +48,7 @@ grant_type=password&username=user1&password=password1
 }
 ```
 
-### Get a token with wrong credentials
+## Get a token with wrong credentials
 
 ```
 POST /oauth/token HTTP/1.1
@@ -66,7 +66,7 @@ grant_type=password&username=bad&password=person
 }
 ```
 
-### Check a valid token
+## Check a valid token
 
 ```
 POST /oauth/check_token HTTP/1.1
@@ -91,7 +91,7 @@ token=59ec4fd4-6df0-45c4-ba59-08da73740668
 }
 ```
 
-### Check an invalid token
+## Check an invalid token
 
 ```
 POST /oauth/check_token HTTP/1.1
@@ -107,5 +107,60 @@ token=some-bad-stuff
 {
   "error": "invalid_token",
   "error_description": "Token was not recognised"
+}
+```
+
+# Sample requests to the RS and the corresponding responses
+
+## Try to create a book with read only permission (user1's token)
+
+```
+POST /books HTTP/1.1
+Host: localhost:9999
+Authorization: Bearer 59ec4fd4-6df0-45c4-ba59-08da73740668
+Content-Type: application/x-www-form-urlencoded
+
+title=Spring+in+Action
+```
+
+```
+{
+    "error": "access_denied",
+    "error_description": "Access is denied"
+}
+``
+
+## Create a book with write permission (user2's token)
+
+```
+POST /oauth/token HTTP/1.1
+Host: localhost:8080
+Authorization: Basic Zm9vOg==
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username=user2&password=password2
+```
+
+```
+{
+  "title": "Spring in Action",
+  "id": "1"
+}
+```
+
+## Get a book (previously created) with read permissions
+
+```
+GET /books/1 HTTP/1.1
+Host: localhost:9999
+Authorization: Bearer 172c322a-beda-4f49-8055-439cd398d95d
+Cache-Control: no-cache
+Postman-Token: 8ca549ea-b456-06c5-3da8-fa1c65d379bb
+```
+
+```
+{
+    "title": "Spring in Action",
+    "id": "1"
 }
 ```

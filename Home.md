@@ -4,6 +4,7 @@ Table of contents
 =================
 
 * [Introduction](Introduction)
-* [Predefined users, clients and credentials](Predefined-users,-clients-and-credentials]
-* [Querying the services](Querying-the-services)
 * [Starting the services](Starting-the-services)
+* [Predefined users, clients and credentials](Predefined-users,-clients-and-credentials)
+* [Querying the services](Querying-the-services)
+

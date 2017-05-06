@@ -1,6 +1,6 @@
 # General notes
 
-The table below describes the OAuth 2.0 AS endpoints.
+The table below describes the AS endpoints.
 
 | Endpoint| Notes |
 | ------------- |-------------|
@@ -9,24 +9,24 @@ The table below describes the OAuth 2.0 AS endpoints.
 
 The next table describes the RS endpoints.
 
-| Endpoint | HTTP Method | Required permissions |
-| ------------- |-------------| ------------- |
-|[http://localhost:9999/books](http://localhost:9999/books)|POST|ROLE_WRITE_BOOK|
-|[http://localhost:9999/books/{book_id}](http://localhost:9999/books/{book_id})|GET|ROLE_READ_BOOK|
+| Endpoint | HTTP Method | Required permissions | Notes |
+| ------------- |-------------| ------------- | ------------- |
+|[http://localhost:9999/books](http://localhost:9999/books)|POST|ROLE_WRITE_BOOK|A book is created.|
+|[http://localhost:9999/books/{book_id}](http://localhost:9999/books/{book_id})|GET|ROLE_READ_BOOK|A book is retrieved. If the book is not found 404 is returned.|
 
 Any request to the AS requires Basic Authentication. A password is not necessary so the following header is required for any access on behalf of the resource owner from the trusted `foo` client:
 
 `Authorization: Basic Zm9vOg==`
 
-The decoded `Zm9vOg==` equals to `foo:`. While may seem strange it is enforced by some weird implementation details of Spring OAuth module. For more details see [here](https://github.com/spring-projects/spring-security-oauth/issues/1058).  
+The decoded `Zm9vOg==` equals to `foo:`. While this may seem a bit strange it is enforced by some weird implementation details of the Spring OAuth module. For more details see [here](https://github.com/spring-projects/spring-security-oauth/issues/1058).  
 
 Any request to the RS requires an authentication. A token downloaded from AS should be provided in a similar header.
 
 `Authorization: Bearer <token-from-AS>`
 
-## Sample requests to the AS and corresponding responses
+## Sample requests to the AS and the corresponding responses
 
-### Get token
+### Get a token
 
 ```
 POST /oauth/token HTTP/1.1
@@ -48,7 +48,7 @@ grant_type=password&username=user1&password=password1
 }
 ```
 
-### Get token with wrong credentials
+### Get a token with wrong credentials
 
 ```
 POST /oauth/token HTTP/1.1

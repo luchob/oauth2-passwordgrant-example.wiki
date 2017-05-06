@@ -3,4 +3,4 @@ This gradle multiproject demonstrates a very minimalistic REST API, access to wh
 * An authorization service (AS) - it generates and verifies authentication tokens for users that attempt to access a REST resource. The AS stores the respective permissions for the end users. The user data is stored in an H2 database currently. This may be easily adopted to PostgreSQL, MySQL or other relational DB. The token storage is in-memory.
 * Resource service (RS) - serves protected REST resources (books). Different permissions are required to get and create books.
 
-In the current setup the client (e.g. a REST client like Postman or your own fancy Angular-JS client) may request its token from the AS. Then it may try to use the token in the RS. If the token represents proper permissions the access to the resource is granted, otherwise it is denied.
+In the current setup the client (e.g. a REST client like Postman or your own fancy AngularJS client) may request its token from the AS. Then it may try to use the token in the RS. If the token represents proper permissions the access to the resource is granted, otherwise it is denied.

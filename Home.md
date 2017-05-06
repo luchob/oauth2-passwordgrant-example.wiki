@@ -7,4 +7,5 @@ Table of contents
 * [Starting the services](Starting-the-services)
 * [Predefined users, clients and credentials](Predefined-users,-clients-and-credentials)
 * [Querying the services](Querying-the-services)
+* [Explore in Eclipse](Explore-in-Eclipse)
 

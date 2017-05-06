@@ -128,7 +128,7 @@ title=Spring+in+Action
     "error": "access_denied",
     "error_description": "Access is denied"
 }
-``
+```
 
 ## Create a book with write permission (user2's token)
 

@@ -2,13 +2,15 @@
 
 The table below describes the OAuth 2.0 AS endpoints.
 
-||Endpoint||Notes||
+| Endpoint| Notes |
+| ------------- |-------------|
 |[http://localhost:8080/oauth/token](http://localhost:8080/oauth/token)|The auth token is retrieved here.|
-|[http://localhost:8080/oauth/check_token](http://localhost:8080/oauth/check_token)|The auth token is verified here.|
+|[http://localhost:8080/oauth/check_token](http://localhost:8080/oauth/check_token) |The auth token is verified here.|
 
 The next table describes the RS endpoints.
 
-||Endpoint||HTTP Method||Required permissions||
+| Endpoint | HTTP Method | Required permissions |
+| ------------- |-------------| ------------- |
 |[http://localhost:9999/books](http://localhost:9999/books)|POST|ROLE_WRITE_BOOK|
 |[http://localhost:9999/books/{book_id}](http://localhost:9999/books/{book_id})|GET|ROLE_READ_BOOK|
 
